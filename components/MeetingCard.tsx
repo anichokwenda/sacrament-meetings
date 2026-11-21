@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { deleteMeeting } from '@/lib/actions';
 import type { SacramentMeeting } from '@/lib/types';
 
 function typeBadge(type: SacramentMeeting['meetingType']) {
@@ -13,8 +14,8 @@ function typeBadge(type: SacramentMeeting['meetingType']) {
 
 export default function MeetingCard({ meeting }: { meeting: SacramentMeeting }) {
   return (
-    <Link href={`/meetings/${meeting.id}`} className="block group">
-      <div className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-zinc-300 transition-all">
+    <article className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-zinc-300 transition-all">
+      <Link href={`/meetings/${meeting.id}`} className="block group">
         <div className="flex items-start justify-between gap-4 mb-3">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 truncate">{meeting.date}</p>
@@ -32,7 +33,17 @@ export default function MeetingCard({ meeting }: { meeting: SacramentMeeting }) 
           <span>•</span>
           <span className="truncate">{meeting.openingHymn.title}</span>
         </div>
-      </div>
-    </Link>
+      </Link>
+      <form action={deleteMeeting} className="mt-4 flex justify-end">
+        <input type="hidden" name="id" value={meeting.id} />
+        <button
+          type="submit"
+          aria-label={`Delete meeting led by ${meeting.presiding} on ${meeting.date}`}
+          className="rounded-full border border-red-200 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+        >
+          Delete
+        </button>
+      </form>
+    </article>
   );
 }

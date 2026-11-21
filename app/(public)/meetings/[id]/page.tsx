@@ -24,6 +24,12 @@ export default async function DetailPage({
       <Link href="/meetings" className="inline-flex items-center text-sm text-zinc-500 hover:text-zinc-900 transition no-print">
         ← Back to Meetings
       </Link>
+      <Link
+        href={`/meetings/${meeting.id}/edit`}
+        className="inline-flex rounded-full border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 no-print"
+      >
+        Edit meeting
+      </Link>
       <MeetingDetail meeting={meeting} />
     </div>
   );
