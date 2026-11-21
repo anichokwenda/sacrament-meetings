@@ -1,0 +1,18 @@
+{
+  "planHash": "b6b9a85113ba2f9f40b34c0bc625c4f10b1fd23106ae09af75b0e60a0d4f88b1",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-21T13:07:28.0359674Z",
+  "retryCount": 3,
+  "resetBaseline": false,
+  "complete": false,
+  "runningStep": "setup[0]:npm",
+  "partialOutput": "npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.\r\n",
+  "cleanupCompleted": true,
+  "result": {
+    "setupSucceeded": false,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [],
+    "executions": []
+  }
+}
