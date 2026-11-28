@@ -16,6 +16,21 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Environment variables
+
+Set the variables from `.env.example` in the root `.env.local` file. Keep any
+existing settings there, such as `DATABASE_URL`. `AUTH_SECRET`,
+`BISHOPRIC_EMAIL`, and `BISHOPRIC_PASSWORD` are required for authentication.
+Generate a strong `AUTH_SECRET` with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+```
+
+Copy the generated value into `.env.local`, configure the bishopric login
+credentials, and restart the development server. `.env.local` is ignored by
+Git; do not commit it.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
