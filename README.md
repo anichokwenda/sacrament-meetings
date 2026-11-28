@@ -18,9 +18,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Environment variables
 
-Set the variables from `.env.example` in the root `.env.local` file. Keep any
-existing settings there, such as `DATABASE_URL`. `AUTH_SECRET`,
-`BISHOPRIC_EMAIL`, and `BISHOPRIC_PASSWORD` are required for authentication.
+Set the variables from `.env.example` in the root `.env.local` file.
+`DATABASE_URL` must point to your Postgres database (for example, Neon).
+`AUTH_SECRET`, `BISHOPRIC_EMAIL`, and `BISHOPRIC_PASSWORD` are required for
+authentication.
 Generate a strong `AUTH_SECRET` with:
 
 ```bash
@@ -30,6 +31,10 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 Copy the generated value into `.env.local`, configure the bishopric login
 credentials, and restart the development server. `.env.local` is ignored by
 Git; do not commit it.
+
+For Vercel, add `DATABASE_URL`, `AUTH_SECRET`, `BISHOPRIC_EMAIL`, and
+`BISHOPRIC_PASSWORD` under **Project Settings → Environment Variables** for
+the environments you deploy, then redeploy. Vercel does not read `.env.local`.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
