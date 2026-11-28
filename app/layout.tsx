@@ -17,8 +17,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
-  description: "Ward sacrament meeting agendas and print views",
+  metadataBase: new URL(
+    process.env.AUTH_URL ?? "http://localhost:3000",
+  ),
+  title: {
+    default: "Sacrament Meeting Planner",
+    template: "%s | Sacrament Meeting Planner",
+  },
+  description:
+    "Plan, view, and print Harare West Ward sacrament meeting agendas.",
+  openGraph: {
+    title: "Sacrament Meeting Planner",
+    description:
+      "Plan, view, and print Harare West Ward sacrament meeting agendas.",
+    type: "website",
+    images: [
+      {
+        url: "/images/chapel.svg",
+        width: 800,
+        height: 600,
+        alt: "Harare West Ward chapel interior",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

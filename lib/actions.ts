@@ -9,6 +9,7 @@ import {
   updateMeeting as saveMeeting,
 } from '@/lib/meetings-db';
 import type { MeetingFormState } from '@/lib/meeting-form-state';
+import { auth } from '@/auth';
 
 const meetingTypes = ['testimony', 'regular', 'stake', 'general'] as const;
 const hymnNumber = z
@@ -177,6 +178,10 @@ export async function createMeeting(
   _prevState: MeetingFormState,
   formData: FormData
 ): Promise<MeetingFormState> {
+  if (!(await auth())) {
+    throw new Error('You must sign in to create a meeting.');
+  }
+
   const parsed = parseMeetingForm(formData);
   if (!parsed.success) {
     return {
@@ -202,6 +207,10 @@ export async function updateMeeting(
   _prevState: MeetingFormState,
   formData: FormData
 ): Promise<MeetingFormState> {
+  if (!(await auth())) {
+    throw new Error('You must sign in to update a meeting.');
+  }
+
   const parsedId = MeetingIdSchema.safeParse(id);
   if (!parsedId.success) {
     return {
@@ -234,6 +243,10 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(formData: FormData) {
+  if (!(await auth())) {
+    throw new Error('You must sign in to delete a meeting.');
+  }
+
   const parsedId = MeetingIdSchema.safeParse(formData.get('id'));
   if (!parsedId.success) {
     throw new Error('Invalid meeting ID.');

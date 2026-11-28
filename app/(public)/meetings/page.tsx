@@ -4,6 +4,20 @@ import MeetingCard from "@/components/MeetingCard";
 import MeetingSearch from '@/components/MeetingSearch';
 import Pagination from '@/components/Pagination';
 import { getMeetings } from "@/lib/meetings-db";
+import type { Metadata } from "next";
+import { auth } from "@/auth";
+
+export const metadata: Metadata = {
+  title: "All Sacrament Meetings",
+  description:
+    "Browse Harare West Ward sacrament meetings, agendas, and Sunday programs.",
+  openGraph: {
+    title: "All Sacrament Meetings",
+    description:
+      "Browse Harare West Ward sacrament meetings, agendas, and Sunday programs.",
+    images: ["/images/chapel.svg"],
+  },
+};
 
 type MeetingsSearchParams = {
   query?: string | string[];
@@ -19,6 +33,7 @@ export default async function MeetingsPage({
 }: {
   searchParams: Promise<MeetingsSearchParams>;
 }) {
+  const session = await auth();
   const params = await searchParams;
   const query = firstValue(params.query)?.trim() ?? '';
   const requestedPage = Number(firstValue(params.page) ?? '1');
@@ -37,12 +52,14 @@ export default async function MeetingsPage({
             {result.total} {result.total === 1 ? 'meeting' : 'meetings'}
           </p>
         </div>
-        <Link
-          href="/meetings/new"
-          className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
-        >
-          Create meeting
-        </Link>
+        {session ? (
+          <Link
+            href="/meetings/new"
+            className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+          >
+            Create meeting
+          </Link>
+        ) : null}
       </div>
 
       <Suspense

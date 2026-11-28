@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { deleteMeeting } from '@/lib/actions';
+import { auth } from '@/auth';
 import type { SacramentMeeting } from '@/lib/types';
 
 function typeBadge(type: SacramentMeeting['meetingType']) {
@@ -12,7 +13,9 @@ function typeBadge(type: SacramentMeeting['meetingType']) {
   return styles[type];
 }
 
-export default function MeetingCard({ meeting }: { meeting: SacramentMeeting }) {
+export default async function MeetingCard({ meeting }: { meeting: SacramentMeeting }) {
+  const session = await auth();
+
   return (
     <article className="rounded-xl border border-zinc-200 bg-white p-5 shadow-sm hover:shadow-md hover:border-zinc-300 transition-all">
       <Link href={`/meetings/${meeting.id}`} className="block group">
@@ -34,16 +37,18 @@ export default function MeetingCard({ meeting }: { meeting: SacramentMeeting }) 
           <span className="truncate">{meeting.openingHymn.title}</span>
         </div>
       </Link>
-      <form action={deleteMeeting} className="mt-4 flex justify-end">
-        <input type="hidden" name="id" value={meeting.id} />
-        <button
-          type="submit"
-          aria-label={`Delete meeting led by ${meeting.presiding} on ${meeting.date}`}
-          className="rounded-full border border-red-200 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-        >
-          Delete
-        </button>
-      </form>
+      {session ? (
+        <form action={deleteMeeting} className="mt-4 flex justify-end">
+          <input type="hidden" name="id" value={meeting.id} />
+          <button
+            type="submit"
+            aria-label={`Delete meeting led by ${meeting.presiding} on ${meeting.date}`}
+            className="rounded-full border border-red-200 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+          >
+            Delete
+          </button>
+        </form>
+      ) : null}
     </article>
   );
 }
