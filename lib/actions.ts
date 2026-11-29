@@ -128,6 +128,16 @@ const MeetingIdSchema = z
   .transform(Number)
   .refine(Number.isSafeInteger, 'A valid meeting ID is required.');
 
+function isMeetingDateConflict(error: unknown): boolean {
+  return (
+    error instanceof Error &&
+    'code' in error &&
+    error.code === '23505' &&
+    'constraint' in error &&
+    error.constraint === 'meetings_date_key'
+  );
+}
+
 function parseMeetingForm(formData: FormData) {
   const parsed = MeetingFormSchema.safeParse({
     date: formData.get('date'),
@@ -194,6 +204,14 @@ export async function createMeeting(
   try {
     await insertMeeting(parsed.data);
   } catch (error) {
+    if (isMeetingDateConflict(error)) {
+      return {
+        message: 'Please choose a different date.',
+        errors: { date: ['A meeting is already scheduled for this date.'] },
+        values: getMeetingFormValues(formData),
+      };
+    }
+
     console.error('Failed to create meeting:', error);
     throw new Error('Unable to create the meeting right now. Please try again.');
   }
@@ -234,6 +252,14 @@ export async function updateMeeting(
       throw new Error(`Meeting ${parsedId.data} was not found.`);
     }
   } catch (error) {
+    if (isMeetingDateConflict(error)) {
+      return {
+        message: 'Please choose a different date.',
+        errors: { date: ['A meeting is already scheduled for this date.'] },
+        values: getMeetingFormValues(formData),
+      };
+    }
+
     console.error(`Failed to update meeting ${parsedId.data}:`, error);
     throw new Error('Unable to save the meeting right now. Please try again.');
   }
